@@ -889,7 +889,7 @@ const visitRecords=()=>records.filter(isVisit);
 const visitedIds=()=>new Set(visitRecords().map(r=>stationIdentity(r.line,r.station)));
 const entriesAt=(line,station)=>records.filter(r=>stationIdentity(r.line,r.station)===stationIdentity(line,station));
 const roleOf=id=>journeyMembers.find(m=>m.user_id===id)?.perspective||'';
-function authorLabel(id){if(id===user?.id)return '나의 시점';const role=roleOf(id);return role==='boyfriend'?'남자친구의 시점':role==='girlfriend'?'여자친구의 시점':'상대방의 시점'}
+function authorLabel(id){const role=roleOf(id);return role==='boyfriend'?'뎅구의 시점':role==='girlfriend'?'만두의 시점':id===user?.id?'나의 시점':'상대방의 시점'}
 function lineBadges(line,station){return displayLines(line,station).map(l=>'<span class="lineBadge"><span class="lineDot" style="background:'+(LINE_DATA[l]?.color||'#888')+'"></span>'+escapeHtml(l)+'</span>').join('')}
 function dateLabel(d){return d?escapeHtml(d):'날짜 미정'}
 const LINE_COORD_OVERRIDES={'5호선':{'양평':[37.525648,126.885778]},'경의중앙선':{'양평':[37.492832,127.491814]}}; const stationCoord=(line,station)=>LINE_COORD_OVERRIDES[line]?.[station]||STATION_COORDS[station]; const today=()=>new Date().toISOString().slice(0,10); const validCoord=c=>Array.isArray(c)&&Number.isFinite(c[0])&&Number.isFinite(c[1])&&Math.abs(c[0])>1&&Math.abs(c[1])>1;
@@ -1013,7 +1013,7 @@ async function renderMemories(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
 function authorHeader(r,actions=''){
-  const role=roleOf(r.user_id),initial=role==='boyfriend'?'H':role==='girlfriend'?'M':r.user_id===user?.id?'ME':'♡';
+  const role=roleOf(r.user_id),initial=role==='boyfriend'?'뎅':role==='girlfriend'?'만':r.user_id===user?.id?'ME':'♡';
   return '<div class="threadAuthor"><span class="threadAvatar '+role+'">'+initial+'</span><div><b>'+escapeHtml(authorLabel(r.user_id))+'</b><small>'+dateLabel(r.visited_date)+'</small></div><div class="threadActions">'+actions+'</div></div>';
 }
 function commentMarkup(c){
@@ -1075,14 +1075,14 @@ function openRecord(line,station){
   if(!entriesAt(activeStation.line,station).some(isVisit))startVisitForm();
   $('#recordModal .modalCard').scrollTop=0;
 }
-function hideVisitForm(){$('#recordForm').classList.add('hidden');$('#addPerspectiveBtn').classList.remove('hidden');$('#recordId').value=''}
+function hideVisitForm(){$('#addPerspectiveBtn').textContent='+ '+authorLabel(user?.id)+' 남기기';$('#recordForm').classList.add('hidden');$('#addPerspectiveBtn').classList.remove('hidden');$('#recordId').value=''}
 function startVisitForm(id){
   if(!activeStation)return;
   const r=id?records.find(x=>x.id===id&&x.user_id===user?.id&&isVisit(x)):null;
   if(id&&!r)return;
   const latest=entriesAt(activeStation.line,activeStation.station).find(isVisit);
   $('#recordId').value=r?.id||'';$('#recordLine').value=r?.line||activeStation.line;$('#recordStation').value=activeStation.station;
-  $('#perspectiveFormTitle').textContent=r?'나의 시점 수정':'나의 시점 남기기';
+  $('#perspectiveFormTitle').textContent=authorLabel(user?.id)+(r?' 수정':' 남기기');
   $('#recordDate').value=r?.visited_date||latest?.visited_date||today();$('#recordRating').value=String(r?.rating||5);
   $('#recordPlace').value=r?.place||'';$('#recordNote').value=r?.note||'';$('#recordRevisit').value=String(r?.revisit||false);
   $('#recordPhotos').value='';$('#photoInfo').textContent=r?.photo_urls?.length?'저장된 사진 '+r.photo_urls.length+'장 · 새 사진을 선택하면 추가돼요.':'';
