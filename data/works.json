@@ -63,6 +63,45 @@
     "width_cm": 545.4,
     "dimensions_text": "218.1 × 545.4 cm",
     "image": "assets/artworks/facing-the-boundary-2021/cover.jpg",
+    "published": true,
+    "detail_images": [
+      {
+        "src": "assets/artworks/facing-the-boundary-2021/detail-01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "plan-c-1-2021",
+    "artist_ko": "이서희",
+    "artist_en": "SEOHEE LEE",
+    "title": "플랜C-1",
+    "title_translation_en": "Plan C-1",
+    "year": 2021,
+    "category": "Painting",
+    "materials_ko": "캔버스에 유채",
+    "materials_en": "Oil on canvas",
+    "height_cm": 116.8,
+    "width_cm": 80.3,
+    "dimensions_text": "80.3 × 116.8 cm",
+    "image": "assets/artworks/plan-c-1-2021/cover.jpg",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "plan-c-2-2021",
+    "artist_ko": "이서희",
+    "artist_en": "SEOHEE LEE",
+    "title": "플랜C-2",
+    "title_translation_en": "Plan C-2",
+    "year": 2021,
+    "category": "Painting",
+    "materials_ko": "캔버스에 유채",
+    "materials_en": "Oil on canvas",
+    "height_cm": 116.8,
+    "width_cm": 80.3,
+    "dimensions_text": "80.3 × 116.8 cm",
+    "image": "assets/artworks/plan-c-2-2021/cover.jpg",
+    "featured": false,
     "published": true
   },
   {
